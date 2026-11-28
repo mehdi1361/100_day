@@ -1,85 +1,135 @@
 body {
-    color: rgb(230, 157, 76);
-    background-color: rgb(39, 37, 33);
+  color: rgb(230, 157, 76);
+  background-color: rgb(39, 37, 33);
 }
 header {
-    background-color: rgb(27, 25, 24);
-    display: flex;
-    justify-content: space-between;
-    padding: 0 10px 0 20px;
-    align-items: center;
-    font-family: "Raleway", sans-serif;
+  background-color: rgb(27, 25, 24);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5%;
+  align-items: center;
+  font-family: "Raleway", sans-serif;
+  height: 5rem;
 }
 
 header h1 {
-    padding: 0 0 0 30px;
-    text-transform: uppercase;
-    font-size: 30px;
+  padding: 0 0 0 30px;
+  text-transform: uppercase;
+  font-size: 1.5rem;
 }
 
 header ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-    font-size: 20px
+  list-style: none;
+  display: flex;
+  font-size: 1.5rem;
 }
 
-header a {
-    text-decoration: none;
-    color: rgb(230, 157, 76);
-    width: 100%;
-    height: 100%;
-    padding: 5px 10px;
+header li {
+  margin: 0 16px;
+  font-size: 1.25rem;
 }
 
-header a:hover {
-    color: rgb(27, 25, 24);
-    background-color: rgb(230, 157, 76);
-    border-radius: 5px;
+header nav a {
+  text-decoration: none;
+  color: rgb(230, 157, 76);
+  width: 100%;
+  height: 100%;
+  padding: 5px 10px;
 }
 
-main h2 {
-    text-align: center;
-    padding: 20px 0;
-    font-family: "Oleo Script", sans-serif;
-    margin: 0;
-    font-size: 100%;
+header nav a:hover {
+  color: rgb(27, 25, 24);
+  background-color: rgb(230, 157, 76);
+  border-radius: 5px;
+}
+
+main h1 {
+  text-align: center;
+  padding: 20px 0;
+  font-family: "Oleo Script", sans-serif;
+  margin: 0;
+  font-size: 200%;
 }
 
 .main-content ul {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
 }
 
 .main-content li {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    list-style: none;
-    border-radius: 10px;
-    background-color: rgb(227, 200, 172);
-    width: 300px;
-    height: 300px;
-    overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  list-style: none;
+  border-radius: 10px;
+  background-color: rgb(227, 200, 172);
+  width: 20rem;
+  height: 20rem;
+  overflow: hidden;
 }
 .main-content img {
-    height: 50%;
-    width: 100%;
-    object-fit: cover;
+  height: 50%;
+  width: 100%;
+  object-fit: cover;
+}
+.main-content h2 {
+  text-align: center;
+  padding: 1.25rem 0;
+  font-family: "Oleo Script", sans-serif;
+  margin: 0;
+  font-size: 200%;
+  font-size: 1.5rem;
 }
 
-.main-content a {
-    font-family: "Raleway", sans-serif;
-    font-size: 20px;
-    margin: 10px 0 0 0;
-    text-decoration: none;
-    text-align: center;
-    padding: 10px;
-    background-color: rgb(215, 160, 101);
-    margin: 0 50px 0 50px;
-    border-radius: 5px;
-    color: white
+.btn {
+  font-family: "Raleway", sans-serif;
+  font-size: 1.25rem;
+  margin: 10px 0 0 0;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.4rem;
+  background-color: rgb(215, 160, 101);
+  margin: 0.5rem 1.5rem;
+  border-radius: 5px;
+  color: white;
+  box-shadow: -3px 3px 0px rgb(194 174 164);
 }
 
+.btn:hover {
+  background-color: rgba(205, 195, 189, 1);
+}
+.menu-btn {
+  flex-direction: column;
+  justify-content: space-around;
+  width: 3rem;
+  height: 3rem;
+  display: none;
+}
+
+.menu-btn span {
+  width: 100%;
+  height: 0.3rem;
+  background-color: rgb(230, 157, 76);
+}
+
+@media (max-width: 48rem) {
+  .main-content ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  .main-content li {
+    width: 90%;
+    height: 90%;
+  }
+  main h1 {
+    font-size: 1.5rem;
+  }
+  header nav {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+}
