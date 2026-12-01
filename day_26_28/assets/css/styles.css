@@ -1,0 +1,55 @@
+body {
+    background-color: rgb(31, 30, 30);
+    margin: 0;
+    font-family: "Roboto", sans-serif;
+}
+
+form {
+    width: 30rem;
+    margin: 20rem auto;
+    background-color: rgb(255, 255, 255);
+    border-radius: 6px;
+    box-sizing: border-box;
+    padding: 2rem 2rem;
+    font: inherit;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font: inherit;
+}
+
+input {
+    width: 100%;
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid rgb(60, 59, 59);
+    padding: 0.5rem;
+}
+
+input:focus {
+    background-color: rgb(175, 145, 192);
+    color: rgb(32, 5, 63);
+    border-color: rgb(32, 5, 63);
+}
+button {
+    display: block;
+    margin-top: 1rem;
+    /* font:normal 1rem "Roboto", sans-serif; */
+    font: inherit;
+    background-color: rgb(32, 5, 63);
+    color: white;
+    border: 1px solid;
+    border-color: rgb(32, 5, 63);
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 2px 4px 8px rgb(68, 67, 67);
+}
+
+button:hover {
+    background-color: rgb(175, 145, 192);
+    color: rgb(32, 5, 63);
+    border-color: rgb(32, 5, 63);
+}
