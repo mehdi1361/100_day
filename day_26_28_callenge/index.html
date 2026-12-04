@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/fonts.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <title>Day 26-28 Challenge</title>
+</head>
+
+<body>
+    <header>
+        <h1>Contact Us</h1>
+    </header>
+    <form action="/day_26_28_callenge/" method="GET">
+        <section>
+            <h2>How can we help you?</h2>
+            <ul>
+                <li>
+                    <label for="name">Your Name</label>
+                    <input type="text" name="name" id="name" placeholder="Enter your name" required>
+                </li>
+                <li>
+                    <label for="email">You'r Email Address</label>
+                    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                </li>
+                <li>
+                    <label for="phone">You'r Phone Number</label>
+                    <input type="text" name="phone" id="phone" placeholder="Enter your phone number" required>
+                </li>
+                <li>
+                    <label for="message">You'r Message</label>
+                    <textarea name="message" id="message" placeholder="Enter your message" required rows="10"></textarea>
+                </li>
+                <li>
+                    <label for="find">How did you find us?</label>
+                    <select>
+                        <option value="search">Web Search</option>
+                        <option value="word">Word of Mouth</option>
+                        <option value="other">Other</option>
+                    </select>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>What would you like to do?</h2>
+            <ul>
+                <li class="form-container">
+                    <input type="radio" name="action" id="call" value="call">
+                    <label for="call">Call me</label>
+                </li>
+                <li class="form-container">
+                    <input type="radio" name="action" id="email" value="email">
+                    <label for="email">Send me an email</label>
+                </li>
+                <li class="form-container">
+                    <input type="radio" name="action" id="dontreply" value="dontreply">
+                    <label for="dontreply">Don't reply</label>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <div class="form-container">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the terms and conditions</label>
+            </div>
+        </section>
+        <section class="submit-box">
+            <button type="reset">Reset</button>
+            <button type="submit">Submit</button>
+        </section>  
+    </form>
+</body>
+
+</html>

@@ -10,13 +10,96 @@
 </head>
 
 <body>
-    <form action="/day_26_28/" method="POST">
-        <label for="username">Your name:</label>
-        <input type="text" placeholder="Enter your name" name="first_name" id="username"/>
-        <label for="email">Your email address:</label>
-        <input type="email" placeholder="Enter email address" name="email-address" id="email"/>
-        <button>Submit</button>
-    </form>
+    <header>
+        <h1>Demo Form</h1>
+    </header>
+    <main>
+        <!-- <form action="/day_26_28/" method="POST" novalidate> -->
+        <form action="/day_26_28/" method="POST">
+            <section>
+                <h2>Your Person data</h2>
+                <ul>
+                    <li>
+                        <label for="username">Your name:</label>
+                        <input type="text" placeholder="Enter your name" name="first_name" id="username" required />
+                    </li>
+                    <li>
+                        <label for="email">Your email address:</label>
+                        <input type="email" placeholder="Enter email address" name="email-address" id="email" />
+                    </li>
+                    <li>
+                        <label for="userpassword">You password:</label>
+                        <input type="password" name="user-password" id="userpassword" placeholder="password" required minlength="7" maxlength="14" />
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>more details</h2>
+                <ul>
+                    <li>
+                        <label for="userage">Your age:</label>
+                        <input type="number" name="user-age" id="userage" step="2" placeholder="Your age" required min="18" />
+                    </li>
+                    <li>
+                        <label for="birthdate">Your birthdate</label>
+                        <input type="date" name="user-birth-date" id="birthdate" required min="1920-01-01" max="2003-01-01" />
+                    </li>
+                    <li>
+                        <label for="usermessage">Your message</label>
+                        <textarea name="user-message" id="usermessage" rows="8"></textarea>
+                    </li>
+                    <li>
+                        <label for="favorite-color">choose favorite color</label>
+                        <select name="favorite-color" id="favoritecolor">
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="red">Red</option>
+                        </select>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>How should we verify your Account?</h2>
+                <ul>
+                    <li class="form-container-inline">
+                        <input type="radio" name="verify" id="user-verify-sms" value="sms">
+                        <label for="user-verify-sms">Verify by SMS</label>
+                    </li>
+                    <li class="form-container-inline">
+                        <input type="radio" name="verify" id="user-verify-call" value="call">
+                        <label for="user-verify-call">Verify by call phone</label>
+                    </li>
+                    <li class="form-container-inline">
+                        <input type="radio" name="verify" id="user-verify-email" value="email">
+                        <label for="user-verify-email">Verify by an email</label>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>How should we contact with you</h2>
+                <ul>
+                    <li class="form-container-inline">
+                        <input type="checkbox" name="verify-check" id="user-verify-sms-check" value="sms">
+                        <label for="user-verify-sms-check">Verify by SMS</label>
+                    </li>
+                    <li class="form-container-inline">
+                        <input type="checkbox" name="verify-check" id="user-verify-call-check" value="call">
+                        <label for="user-verify-call-check">Verify by call phone</label>
+                    </li>
+                </ul>
+            </section>
+            <hr>
+            <section>
+                <div class="form-container-inline">
+                    <input type="checkbox" name="agree" id="user-agreement">
+                    <label for="user-agreement">Agree with Terms</label>
+                </div>
+            </section>
+            <div>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </main>
 </body>
 
 </html>
