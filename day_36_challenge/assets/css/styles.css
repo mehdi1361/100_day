@@ -1,0 +1,51 @@
+body {
+  background-color: rgb(42, 41, 41);
+  font-family: "Zilla Slab";
+}
+
+form {
+  width: 70%;
+  margin: 5rem auto;
+  padding: 2rem;
+  border-radius: 5px;
+  background-color: rgb(243, 240, 178);
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+input {
+    width: 50%;
+    height: 1.25rem;
+    margin:  0.02rem 1rem 0 0;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    padding: 0 0 1.02rem 0;
+    margin: 0 0 1.02rem 0;
+}
+.counter p {
+    margin: 0;
+}
+
+a {
+    margin: 5rem auto;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    color: black;
+    border-color:  rgb(209, 206, 127);
+    background-color: rgb(209, 206, 127);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 3px 4px 2px rgb(120 119 84);
+    text-decoration: none;
+}
+
+input.warning, #counter.warning {
+    color:rgb(255, 168,30);
+}
