@@ -1,0 +1,93 @@
+html {
+    --h1-font-family: "BitCount", sans-serif;
+    --global-font-family: "TikTok", sans-serif;
+    --background-color: rgb(60, 59, 59);
+    font-family: var(--global-font-family);
+}
+
+body {
+    background-color: var(--background-color);
+}
+
+h1 {
+    text-align: center;
+    font-family: var(--h1-font-family);
+    color: rgb(141, 121, 32);
+}
+
+section {
+    width: 70%;
+    margin: 5rem auto;
+    padding: 1rem 2rem 2rem 2rem;
+    border: solid 5px  rgb(252, 250, 214);
+    border-radius: 5px;
+    background-color: rgb(252, 250, 214);;
+    box-shadow: 2px 2px 2px rgb(252, 250, 214);
+}
+section h2 {
+    padding: 0 0 1rem 0 ;
+    margin: 0
+}
+.label {
+    margin:0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+input[type="number"] {
+    width: 10%;
+    height: 2rem;
+    display: block;
+    margin: 0 0 1rem 0;
+}
+
+button {
+    border: solid 2px rgb(229, 197, 47);
+    border-radius: 5px;
+    padding: 0.5rem 1rem 0.5rem 1rem;
+    background-color: rgb(229, 197, 47);
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 3px 4px 2px rgb(197, 168, 42);
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(197, 168, 42);
+    border-color: rgb(197, 168, 42);
+}
+
+#calc-result {
+    display: none;
+    text-align: center;
+    font-size: 2rem;
+    border-radius: 5px;
+    padding: 1.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(88, 23, 149);
+    cursor: pointer;
+}
+
+a.highlights {
+    background-color: rgb(153, 52, 153);
+    color: rgb(205, 138, 22);
+}
+
+#calc-result.warning {
+    display: block;
+    background-color: rgb(216, 151, 220);
+}
+
+#calc-result.result {
+    display: block;
+    background-color: rgb(197, 168, 42);
+}
+.highlight {
+    color: #e67e22;
+    font-weight: bold;
+    background-color: rgb(197, 168, 42);
+    padding: 2px 6px;
+    border-radius: 4px;
+}

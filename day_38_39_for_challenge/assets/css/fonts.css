@@ -1,0 +1,15 @@
+@font-face {
+    font-family: "BitCount";
+    src: url("../fonts/BitcountGridDouble-VariableFont_CRSVELSHELXPslntwght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "TikTok";
+    src: url("../fonts/TikTokSans-VariableFont_opszslntwdthwght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}

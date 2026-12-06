@@ -17,3 +17,26 @@
 //    - The second button changes the background color of the first paragraph to blue
 // 5) Solve (4) both by changing the "inline styles" as well as by adding CSS classes
 //    Note: You'll have to add those classes to the styles.css file first!
+
+const buttonRemoveElement = document.querySelector("button");
+const buttonAddBackground = document.getElementById("add-background");
+const paragraphElements = document.querySelectorAll("p");
+
+// buttonRemoveElement.addEventListener("click", function() {
+//    const myElement = document.body.children[2].children[4];
+//    console.dir(myElement); 
+// })
+
+// buttonAddBackground.addEventListener("click", function(event) {
+//     console.dir(event.target);
+// });
+
+
+buttonRemoveElement.addEventListener("click", function() {
+    paragraphElements[0].remove();
+})
+
+buttonAddBackground.addEventListener("click", function(event) {
+    const changeBackgroundElement = document.getElementById("change-background");
+    changeBackgroundElement.classList.add("blue-background");
+});
