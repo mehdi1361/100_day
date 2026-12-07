@@ -1,11 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="./assetss/css/fonts.css" />
+    <link rel="stylesheet" href="./assetss/css/styles.css" />
+    <script type="text/javascript" src="./assetss/js/vendor.js" defer></script>
+    <script type="text/javascript" src="./assetss/js/app.js" defer></script>
+    <title>Tic Tac Toe</title>
 </head>
+
 <body>
-    
+    <header>
+        <h1>Play Tic, Tac, Toe</h1>
+        <h2>Built with HTML, CSS, JavaScript and - of course - lots of love!</h2>
+    </header>
+    <main>
+        <aside>
+            <h2>Choose your name</h2>
+            <div>
+                <label for="playername">Player name</label>
+                <input type="text" name="playername" id="playername">
+            </div>
+            <div>
+                <button type="button" class="btn btn-alt">Cancel</button>
+                <button type="submit" class="btn">Confirm</button>
+            </div>
+        </aside>
+        <section id="game-menu">
+            <div id="game-menu-container">
+
+            </div>
+            <button class="btn">Start New Game</button>
+        </section>
+        <section id="active-game"></section>
+    </main>
 </body>
+
 </html>
