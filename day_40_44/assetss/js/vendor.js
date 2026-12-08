@@ -45,7 +45,7 @@ function createGameMenu() {
 
                 const playerEditButton = document.createElement("button");
                 playerEditButton.textContent = "Edit";
-                playerEditButton.classList.add("btn");
+                playerEditButton.classList.add("btn", "btn-alt");
                 playerElement.append(playerEditButton);
             }
         }

@@ -36,8 +36,10 @@ header {
 #game-menu li {
     padding: 1rem 7rem;
     margin: 1rem;
-    background-color: rgb(243, 231, 245);
+    width: 50%;
+    background-color: rgb(243, 227, 255);
     border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 #game-menu li:hover {
@@ -68,7 +70,17 @@ header {
 }
 
 .btn-alt:hover {
-    background-color: rgb(219, 202, 241);
-    border-color: rgb(219, 202, 241);
+    background-color: rgb(176, 144, 217);
+    border-color: transparent;
 }
 
+.player-icon {
+    font-weight: bolder;
+    font-size:2rem;
+}
+
+#active-game {
+    text-align: center;
+    margin: 2rem 0 5rem 0;
+    display: none;
+}
