@@ -12,7 +12,7 @@ body {
     background-color: rgb(247, 239, 247);
 }
 p {
-    margin: 0;
+    margin: 1rem auto;
 }
 header {
     background-color: var(--header-bg-color);
@@ -32,6 +32,8 @@ header {
     list-style: none;
     align-items: center;
     text-align: center;
+    margin:0;
+    padding: 0 2rem;
 }
 #game-menu li {
     padding: 1rem 7rem;
@@ -77,10 +79,4 @@ header {
 .player-icon {
     font-weight: bolder;
     font-size:2rem;
-}
-
-#active-game {
-    text-align: center;
-    margin: 2rem 0 5rem 0;
-    display: none;
 }

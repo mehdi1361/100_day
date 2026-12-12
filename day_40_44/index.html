@@ -8,7 +8,10 @@
     <link rel="stylesheet" href="./assetss/css/styles.css" />
     <link rel="stylesheet" href="./assetss/css/overlays.css" />
     <link rel="stylesheet" href="./assetss/css/configuration.css" />
+    <link rel="stylesheet" href="./assetss/css/game.css" />
     <script type="text/javascript" src="./assetss/js/vendor.js" defer></script>
+    <script type="text/javascript" src="./assetss/js/game_menu_config.js" defer></script>
+    <script type="text/javascript" src="./assetss/js/game_board.js" defer></script>
     <script type="text/javascript" src="./assetss/js/app.js" defer></script>
     <title>Tic Tac Toe</title>
 </head>
@@ -25,33 +28,31 @@
             <form action="">
                 <div class="form-control">
                     <label for="playername">Player name</label>
-                    <input type="text" name="playername" id="playername">
+                    <input type="text" name="playerName" id="playerName">
                 </div>
                 <div>
-                    <button type="button" class="btn btn-alt">Cancel</button>
+                    <button type="button" class="btn btn-alt" id="cancel-edit-button">Cancel</button>
                     <button type="submit" class="btn">Confirm</button>
                 </div>
 
             </form>
         </aside>
         <section id="game-menu">
-            <div id="game-menu-container">
-
-            </div>
-            <button class="btn">Start New Game</button>
+            <div id="game-menu-container"></div>
+            <button class="btn" id="startGame">Start New Game</button>
         </section>
         <section id="active-game">
             <article id="game-over">
-                <h3>You won, <span id="winner-name">PLAYER NAME</span>!</h3>
+                <h2>You won, <span id="winner-name">PLAYER NAME</span>!</h2>
                 <p>Click "Start New Game" above, to start a new game!</p>
             </article>
             <p>It's your turn <span id="active-player-name">PLAYER NAME</span></p>
-            <ol>
-                <li></li>
-                <li></li>
-                <li></li>
+            <ol id="game-board">
+                <li class="disabled">X</li>
+                <li class="disabled">X</li>
+                <li class="disabled">O</li>
 
-                <li></li>
+                <li class="disabled">O</li>
                 <li></li>
                 <li></li>
 
