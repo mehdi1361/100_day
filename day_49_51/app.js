@@ -1,39 +1,45 @@
 const express = require('express');
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const port = 3000;
 
-app.use(express.urlencoded({ extended: true }));
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
 app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-    const htmlFilePath = path.join(__dirname, "views", "index.html");
-    res.sendFile(htmlFilePath);
+    res.render("index");
 });
 
-app.get("/restaurants", function (req, res) {    
-    const htmlFilePath = path.join(__dirname, "views", "restaurants.html");
-    res.sendFile(htmlFilePath);
-
+app.get("/restaurants", function (req, res) {
+    const restaurantsData = fs.readFileSync(path.join(__dirname, "data", "recommend.json"));
+    const restaurants = JSON.parse(restaurantsData);
+    res.render("restaurants", { numberOfRestaurants: restaurants.length, restaurants });
 });
 
-app.get("/about", function (req, res) {    
-    const htmlFilePath = path.join(__dirname, "views", "about.html");
-    res.sendFile(htmlFilePath);
-
-});
-
-app.get("/confirm", function (req, res) {    
-    const htmlFilePath = path.join(__dirname, "views", "confirm.html");
-    res.sendFile(htmlFilePath);
+app.get("/about", function (req, res) {
+    res.render("about");
 
 });
 
-app.get("/recommend", function (req, res) {    
-    const htmlFilePath = path.join(__dirname, "views", "recommend.html");
-    res.sendFile(htmlFilePath);
+app.get("/confirm", function (req, res) {
+    res.render("confirm");
+});
 
+app.get("/recommend", function (req, res) {
+    res.render("recommend");
+});
+
+app.post("/recommend", function (req, res) {
+    const recommendData = fs.readFileSync("data/recommend.json", "utf-8");
+    const recommends = JSON.parse(recommendData);
+    recommends.push(req.body);
+    fs.writeFileSync("data/recommend.json", JSON.stringify(recommends));
+    res.redirect("/confirm");
 });
 
 app.listen(port, () => {
