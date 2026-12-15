@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require("path");
 const fs = require("fs");
+const uuid = require("uuid");
 
 const app = express();
 const port = 3000;
@@ -42,7 +43,9 @@ app.get("/recommend", function (req, res) {
 app.post("/recommend", function (req, res) {
     const recommendData = fs.readFileSync("data/recommend.json", "utf-8");
     const recommends = JSON.parse(recommendData);
-    recommends.push(req.body);
+    const data = req.body;
+    const result = {restaurantId: uuid.v4(), ...data};
+    recommends.push(result);
     fs.writeFileSync("data/recommend.json", JSON.stringify(recommends));
     res.redirect("/confirm");
 });
