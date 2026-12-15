@@ -4,13 +4,28 @@
         {
             "type": "node",
             "request": "launch",
-            "name": "day_49_51",
+            "name": "49_51",
             "runtimeExecutable": "npm",
             "runtimeArgs": [
                 "run",
                 "dev"
             ],
             "cwd": "${workspaceFolder}/day_49_51",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "51_53",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "cwd": "${workspaceFolder}/day_51_53",
             "console": "integratedTerminal",
             "skipFiles": [
                 "<node_internals>/**"
