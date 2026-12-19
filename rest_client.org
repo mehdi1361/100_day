@@ -1,0 +1,199 @@
+#+TITLE: راهنمای REST Client در VS Code
+#+SUBTITLE: تست APIهای HTTP بدون خروج از ادیتور
+#+LANGUAGE: fa
+#+OPTIONS: toc:2 num:t
+
+* REST Client چیست؟
+افزونه‌ی REST Client در VS Code اجازه می‌دهد درخواست‌های HTTP مثل GET، POST، PUT، PATCH و DELETE را از داخل فایل‌های متنی با پسوند =.http= یا =.rest= ارسال کنی و پاسخ سرور را ببینی.
+
+این افزونه برای تست APIهای Express.js بسیار کاربردی است و می‌تواند جایگزین سبک و مبتنی بر فایل برای ابزارهایی مثل Postman باشد.
+
+* نصب
+1. در VS Code وارد بخش Extensions شو.
+2. عبارت =REST Client= را جست‌وجو کن.
+3. افزونه‌ی منتشرشده توسط =Huachao Mao= را نصب کن.
+
+* اولین درخواست GET
+یک فایل به نام =api.http= بساز و این درخواست‌ها را داخل آن قرار بده:
+
+#+begin_src http
+GET https://jsonplaceholder.typicode.com/users
+
+###
+
+GET https://jsonplaceholder.typicode.com/posts/1
+#+end_src
+
+بالای هر درخواست گزینه‌ی =Send Request= ظاهر می‌شود. با کلیک روی آن، درخواست ارسال می‌شود و پاسخ در پنجره‌ای جداگانه نمایش داده می‌شود.
+
+خروجی معمولاً شامل این موارد است:
+- HTTP Status Code
+- Response Headers
+- Response Body
+- مدت زمان پاسخ
+
+خط جداکننده‌ی =###= درخواست‌ها را از یکدیگر جدا می‌کند.
+
+* مثال با Express.js
+فرض کن سرور زیر را در فایل =app.js= داری:
+
+#+begin_src javascript
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/users", (req, res) => {
+    res.json([
+        { id: 1, name: "Mehdi" },
+        { id: 2, name: "Ali" }
+    ]);
+});
+
+app.post("/users", (req, res) => {
+    res.status(201).json({
+        message: "User created",
+        user: req.body
+    });
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+#+end_src
+
+سرور را اجرا کن:
+
+#+begin_src bash
+node app.js
+#+end_src
+
+حالا در فایل =api.http= این درخواست‌ها را بنویس:
+
+#+begin_src http
+### دریافت تمام کاربران
+GET http://localhost:3000/users
+
+###
+
+### ساخت کاربر جدید
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+    "name": "Reza",
+    "email": "reza@example.com"
+}
+
+###
+
+### دریافت کاربر با شناسه
+GET http://localhost:3000/users/1
+#+end_src
+
+درخواست‌ها را با =Send Request= اجرا کن. در درخواست POST، خط خالی بین Headerها و بدنه‌ی JSON الزامی است.
+
+* تعریف متغیرها
+می‌توانی مقادیر تکراری مثل آدرس پایه و توکن را یک‌بار تعریف کنی:
+
+#+begin_src http
+@baseUrl = http://localhost:3000
+@token = my-secret-token
+
+### دریافت کاربران
+GET {{baseUrl}}/users
+
+### درخواست احراز هویت‌شده
+GET {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+
+### ساخت کاربر
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "name": "Mehdi",
+    "email": "mehdi@example.com"
+}
+#+end_src
+
+* ارسال Query Parameters و Headerها
+برای ارسال پارامترهای Query و Headerهای دلخواه:
+
+#+begin_src http
+GET http://localhost:3000/products?limit=10&page=2
+Accept: application/json
+Authorization: Bearer my-token
+#+end_src
+
+* استفاده از پاسخ یک درخواست در درخواست بعدی
+REST Client از قابلیت Response Reference پشتیبانی می‌کند. برای مثال، فرض کن API ورود چنین پاسخی می‌دهد:
+
+#+begin_src json
+{
+    "token": "abc123"
+}
+#+end_src
+
+درخواست ورود را نام‌گذاری کن و سپس توکن را از پاسخ آن استخراج کن:
+
+#+begin_src http
+### ورود
+# @name login
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+    "username": "mehdi",
+    "password": "123456"
+}
+
+###
+
+### دریافت پروفایل با توکن پاسخ ورود
+GET http://localhost:3000/profile
+Authorization: Bearer {{login.response.body.$.token}}
+#+end_src
+
+در این مثال:
+- =# @name login= به درخواست اول نام =login= می‌دهد.
+- =login.response.body.$.token= مقدار فیلد =token= را از JSON پاسخ استخراج می‌کند.
+
+* قابلیت‌های مهم دیگر
+| قابلیت | کاربرد |
+|--------+--------|
+| متدهای HTTP | GET، POST، PUT، PATCH و DELETE |
+| Environment Variables | تعریف تنظیمات محیط‌های Development و Production |
+| Request Variables | استفاده‌ی مجدد از مقادیر |
+| Response Reference | استخراج داده از پاسخ درخواست قبلی |
+| GraphQL | ارسال درخواست‌های GraphQL |
+| Multipart | ارسال فرم و آپلود فایل |
+| Cookies | کار با کوکی‌ها |
+
+* ساختار پیشنهادی برای پروژه‌های Express
+بهتر است درخواست‌ها را داخل پوشه‌ای جدا نگه داری:
+
+#+begin_src text
+project/
+├── app.js
+├── routes/
+├── controllers/
+├── models/
+└── requests/
+    ├── auth.http
+    ├── users.http
+    └── products.http
+#+end_src
+
+به این شکل تست‌های API هم همراه پروژه نگهداری می‌شوند و می‌توانی آن‌ها را در Git ثبت کنی.
+
+* نکته‌های کاربردی
+- هر درخواست را با =###= از درخواست بعدی جدا کن.
+- برای بدنه‌ی JSON، هدر =Content-Type: application/json= را قرار بده.
+- بین Headerها و بدنه‌ی درخواست یک خط خالی بگذار.
+- برای آدرس پایه و مقادیر تکراری از متغیرها استفاده کن.
+- اطلاعات محرمانه مثل توکن واقعی و رمز عبور را در فایل‌های قابل commit قرار نده؛ از Environmentها یا فایل محلیِ خارج از Git استفاده کن.
+- فایل‌های =.http= متنی هستند؛ بنابراین به‌سادگی قابل نسخه‌بندی و بازبینی در Git هستند.
+
+* لینک افزونه
+[[https://marketplace.visualstudio.com/items?itemName=humao.rest-client][REST Client در Visual Studio Marketplace]]
