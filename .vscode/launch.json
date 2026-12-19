@@ -44,6 +44,20 @@
             "skipFiles": [
                 "<node_internals>/**"
             ]
+        },
+         {
+            "type": "node",
+            "request": "launch",
+            "name": "60",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "start",
+            ],
+            "cwd": "${workspaceFolder}/day_60",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
         }
     ]
 }
