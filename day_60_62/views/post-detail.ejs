@@ -9,14 +9,18 @@
 <body>
   <%- include('includes/header') %>
   <main id="post-detail">
-    <h1>...</h1>
-    <section id="post-meta">
-      ...
-    </section>
-    <hr>
-    <section>
-      <p id="body">...</p>
-    </section>
+    <% if (post === null) { %>
+      <h1>post not found </h1>
+    <% } else { %>
+      <h1><%= post.title %></h1>
+      <section id="post-meta">
+        
+      </section>
+      <hr>
+      <section>
+        <p id="body">...</p>
+      </section>
+    <% } %>
   </main>
 </body>
 

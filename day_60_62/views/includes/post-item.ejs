@@ -3,8 +3,12 @@
   <p class="post-item-author">By <%= post.name %></p>
   <p><%= post.summary %></p>
   <div class="post-actions">
-    <button class="btn btn-alt">Delete Post</button>
+    <form action="/posts/delete" method="POST" 
+    onsubmit="return confirm('Are you sure you want to delete this post?')">
+      <input type="hidden" name="id" id="id" value="<%= post.id %>">
+      <button class="btn btn-alt">Delete Post</button>
+    </form>
     <a href="...">Edit Post</a>
-    <a class="btn" href="...">View Post</a>
+    <a class="btn" href="/posts/<%= post.id %>">View Post</a>
   </div>
 </article>

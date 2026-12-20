@@ -24,10 +24,48 @@ router.post("/posts", async function (req, res) {
     res.redirect("/posts");
 })
 
-
-router.get("/new-post", async function (req, res) {
+router.get("/posts/new", async function (req, res) {
     const [ authors] = await db.query("select * from authors;");
     res.render("create-post", { authors });
 });
+ 
+router.get("/posts/:id", async function (req, res) {
+    const id = req.params.id;
+    const [rows ] = await db.query("select * from posts where id=? limit 1", [id]);
+    res.render("post-detail", {post: rows[0] ?? null});
+
+});
+
+router.post("/posts/:id", async function (req, res) {
+    const id = req.params.id;
+    const { title, summary, content } = req.body;
+    await db.query(
+        "update posts set title=?, summary=? body=? where id=?", 
+        [title, summary, content, id]
+    );
+    res.redirect("/posts");
+
+});
+
+router.get("/posts/:id/edit", async function(req, res) {
+    const id = req.params.id;
+    const [rows ] = await db.query("select * from posts where id=? limit 1", [id]);
+    res.render("update-post", {post: rows[0] ?? null});
+
+})
+
+router.get("/posts/:id", async function (req, res) {
+    const id = req.params.id;
+    const [rows ] = await db.query("select * from posts where id=? limit 1", [id]);
+    res.render("post-detail", {post: rows[0] ?? null});
+
+})
+
+router.post("/posts/delete", async function(req, resp) {
+    const id = req.body.id;
+    await db.query("delete from posts where id = ? ", [id]);
+    resp.redirect("/posts");
+
+})
 
 module.exports = router;

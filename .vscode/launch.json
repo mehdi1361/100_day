@@ -53,7 +53,7 @@
             "runtimeArgs": [
                 "start",
             ],
-            "cwd": "${workspaceFolder}/day_60",
+            "cwd": "${workspaceFolder}/day_60_62",
             "console": "integratedTerminal",
             "skipFiles": [
                 "<node_internals>/**"
