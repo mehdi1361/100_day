@@ -3,25 +3,25 @@
 
 <head>
   <%- include('includes/head', { title: 'Post title' }) %>
-  <link rel="stylesheet" href="/styles/posts.css">
+    <link rel="stylesheet" href="/styles/posts.css">
 </head>
 
 <body>
   <%- include('includes/header') %>
-  <main id="post-detail">
-    <% if (post === null) { %>
-      <h1>post not found </h1>
-    <% } else { %>
+    <main id="post-detail">
       <h1><%= post.title %></h1>
+
       <section id="post-meta">
-        
+        <address><a href="mailto:<%= post.author_email %>"><%= post.author_email %></a></address> |
+        <time datetime="<%= post.date %>"> <%= post.humanReadableDate %></time>
       </section>
       <hr>
       <section>
-        <p id="body">...</p>
+        <p id="body">
+          <%= post.body %>
+        </p>
       </section>
-    <% } %>
-  </main>
+    </main>
 </body>
 
 </html>
