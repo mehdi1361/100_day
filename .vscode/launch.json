@@ -60,6 +60,16 @@
       "cwd": "${workspaceFolder}/day_67_68",
       "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**"]
+    },
+     {
+      "type": "node",
+      "request": "launch",
+      "name": "70",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "cwd": "${workspaceFolder}/day_68_70",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
     }
   ]
 }
