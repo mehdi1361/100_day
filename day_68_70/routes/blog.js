@@ -122,7 +122,7 @@ router.get('/posts/:id/comments', async function (req, res) {
     .collection('comments')
     .find({ postId: postId }).toArray();
 
-  return res.render('post-detail', { post: post, comments: comments });
+  res.json(comments);
 });
 
 router.post('/posts/:id/comments', async function (req, res) {
@@ -133,7 +133,7 @@ router.post('/posts/:id/comments', async function (req, res) {
     text: req.body.text,
   };
   await db.getDb().collection('comments').insertOne(newComment);
-  res.redirect('/posts/' + req.params.id);
+  res.status(201).json({"message": "comment added!"});
 });
 
 module.exports = router;
