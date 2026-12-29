@@ -2,7 +2,11 @@ const express = require('express');
 const bcrypt = require("bcryptjs");
 
 const db = require('../data/database');
+const userValidator = require("../middleware/signup");
+const userAuthorization = require("../middleware/login_user");
 
+const { validateSignUpInput, validateSignUpExistingUser } = userValidator;
+const { isAuthenticated, isAdmin } = userAuthorization;
 
 const router = express.Router();
 
@@ -11,55 +15,66 @@ router.get('/', function (req, res) {
 });
 
 router.get('/signup', function (req, res) {
-  res.render('signup');
+  let sessionInputData = req.session.inputData;
+
+  if (!sessionInputData) {
+    sessionInputData = {
+      hasError: false,
+      message: "",
+      email: "",
+      confirmEmail: "",
+      password: ""
+    }
+  }
+  req.session.inputData = null;
+  res.render('signup', { sessionInputData });
 });
 
-router.get('/login', function (req, res) {
-  res.render('login');
-});
+router.post('/signup', validateSignUpInput, validateSignUpExistingUser, async function (req, res) {
+  const { email, password } = req.body;
 
-router.post('/signup', async function (req, res) {
-  const { email, ["confirm-email"]: confirmEmail, password } = req.body;
-
-  if (
-    !email ||
-    !confirmEmail ||
-    !password ||
-    password.trim() < 6 ||
-    email !== confirmEmail ||
-    !email.includes("@")
-  ) {
-    return res.redirect("/signup");
-  }
-
-  const existingUser = await db.getDb().collection("users").findOne({ email });
-
-  if (existingUser) {
-    console.log("user already exists!!!");
-    return res.redirect("/signup");
-  }
   const hashedPassword = await bcrypt.hash(password, 12);
   await db.getDb().collection("users").insertOne({
     email,
     password: hashedPassword
   });
-  console.log("Incorrect data");
   res.redirect("/login");
 });
 
-router.post('/login', async function (req, res) {
+router.post('/login', async function (req, res, next) {
   const { email, password } = req.body;
   const existingUser = await db.getDb().collection("users").findOne({ email });
 
   if (!existingUser) {
     console.log(`could not find any user with this email address: ${email}`);
-    return res.redirect("/login");
+    req.session.loginData = {
+      hasError: true, 
+      message: "could not find any user with this email address",
+      email, 
+      password 
+    }
+
+    req.session.save(function () {
+      res.redirect("/login");
+    });
+    return;
   }
 
   const isMatched = await bcrypt.compare(password, existingUser.password);
   if (!isMatched) {
     console.log(`password not matched`);
-    return res.redirect("/login");
+
+    req.session.loginData = {
+      hasError: true, 
+      message: "password not matched",
+      email, 
+      password 
+    }
+
+    req.session.save(function () {
+      res.redirect("/login");
+    });
+    return;
   }
 
   req.session.user = { id: existingUser._id.toString(), email: existingUser.email };
@@ -77,14 +92,34 @@ router.post('/login', async function (req, res) {
 
 });
 
-router.get('/admin', function (req, res) {
+router.get('/login', function (req, res) {
+  let loginData = req.session.loginData;
 
-  if (!Object.keys(req.session).includes("user") || !req.session.isAuthenticated) {
-    return res.status(401).render("401");
+  if (!loginData) {
+    loginData = {
+      hasError: false, 
+      message: "", 
+      email: "", 
+      password:""
+    }
   }
+  req.session.loginData = null;
+  res.render('login', { loginData });
+});
+
+router.get('/admin', isAuthenticated, isAdmin,function (req, res) {
   res.render('admin');
 });
 
-router.post('/logout', function (req, res) { });
+
+router.get('/profile', isAuthenticated, function (req, res) {
+  res.render('profile');
+});
+
+router.post('/logout', function (req, res) {
+  req.session.user = null;
+  req.session.isAuthenticated = false;
+  res.redirect("/");
+});
 
 module.exports = router;
